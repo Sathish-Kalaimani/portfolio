@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect, useState } from 'react';
 import { motion } from "framer-motion";
 import { PictureFrame } from './PictureFrame';
 import { CountUp } from './CountUp';
@@ -7,6 +7,7 @@ import { SiSpringboot, SiKubernetes } from 'react-icons/si';
 
 export function Hero() {
   // Toggle this to show/hide "Available for opportunities" badge
+  const [yearsExp,setYearsExp] = useState('15')
   const isAvailableForOpportunities = false; // Set to false when not looking for jobs
   
   const name = "Sathish Kalaimani";
@@ -16,6 +17,14 @@ export function Hero() {
   const location = "Bentonville, AR"; // Change to your location
 
   // Simple fade-in animation variants
+
+  useEffect(() =>{
+    const startDate = new Date('2009-05-07');  
+    const today = new Date();
+    const years = (today - startDate)/31536000000;
+    setYearsExp(years.toFixed(1));
+  },[]);
+
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
     visible: { 
@@ -192,7 +201,7 @@ export function Hero() {
           >
             <div className="achievement-item">
               <div className="achievement-value">
-                <CountUp end={15} duration={2} suffix="+" />
+                <CountUp end={yearsExp} duration={2} />
               </div>
               <div className="achievement-label">Years Exp</div>
             </div>

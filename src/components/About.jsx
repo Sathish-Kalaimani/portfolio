@@ -1,8 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from "framer-motion";
 
 export function About() {
-  const aboutText = "Senior Software Engineer with 15+ years of experience designing and delivering scalable, enterprise-grade solutions across supply chain, retail, and digital twin domains. Proven expertise in architecting cloud-native microservices with Java, Spring Boot, React, and modern cloud platforms (GCP, Azure). Passionate about leveraging GenAI/Copilot to accelerate development and delivering solutions with measurable impact—from achieving 100% code coverage to reducing cloud costs by 80%.";
+  const [yearsExp,setYearsExp] = useState('15')
+  const aboutText = "Senior Software Engineer with "+ yearsExp +" years of experience designing and delivering scalable, enterprise-grade solutions across supply chain, retail, and digital twin domains. Proven expertise in architecting cloud-native microservices with Java, Spring Boot, React, and modern cloud platforms (GCP, Azure). Passionate about leveraging GenAI/Copilot to accelerate development and delivering solutions with measurable impact—from achieving 100% code coverage to reducing cloud costs by 80%.";
+
+  useEffect(() =>{
+    const startDate = new Date('2009-05-07');  
+    const today = new Date();
+    const years = (today - startDate)/31536000000;
+    setYearsExp(years.toFixed(1));
+    },[]);
 
   const textVariants = {
     hidden: { opacity: 1 },
