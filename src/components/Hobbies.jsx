@@ -17,6 +17,7 @@ import pisa from '../images/photos/pisa.jpg'
 import snow from '../images/photos/snow.jpg'
 import statueofliberty from '../images/photos/statueofliberty.jpg'
 import vatican from '../images/photos/vatican.jpg'
+import ganesh from '../images/drawing/ganesh.png'
 
 export function Hobbies() {
   const [galleryOpen, setGalleryOpen] = useState(null);
@@ -25,7 +26,8 @@ export function Hobbies() {
   const drawingImages = [
     jesus,
     narasimha,
-    shiv
+    shiv,
+    ganesh
     // Add more drawing images here
   ];
 

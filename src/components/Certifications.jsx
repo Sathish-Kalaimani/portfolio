@@ -25,6 +25,14 @@ export function Certifications() {
 
   const certifications = [
     {
+      title: "AI Fundamentals",
+      organization: "Google",
+      date: "April 2026",
+      location: "USA",
+      credential: "Cert #JLWOF68SBDJW",
+      icon: <FaAward size={24} />
+    },
+    {
       title: "Stack Route (NIIT) Full Stack Developer",
       organization: "NIIT - QA2QE Program",
       date: "April 2018",
@@ -45,7 +53,7 @@ export function Certifications() {
       date: "July 2012",
       location: "",
       icon: <FaAward size={24} />
-    }
+    },
   ];
 
   return (
