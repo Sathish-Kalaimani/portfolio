@@ -3,37 +3,57 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    year: "Oct 2022 - Present",
+    year: "May 2024 - Present",
     role: "Senior Software Engineer",
     company: "Walmart | Sam's Club Supply Chain Technology",
-    description: "Leading development of enterprise supply chain platform for optimizing retail operations. Architecting scalable UI/APIs with React, Java, Spring Boot, GCP, and Azure. Implementing GenAI/Copilot for accelerated development.",
-    skills: ["Java", "Spring Boot", "React", "GCP", "Azure", "Databricks", "GenAI"]
+    challenge: "High-latency legacy APIs were slowing retail operations.",
+    solution: "Architected a type-safe JPA Criteria abstraction layer and re-engineered critical APIs. The Impact: Achieved 4–6× faster response times and an 80% reduction in cloud infrastructure costs.",
+    skills: ["JDK 25", "Spring Boot 3.5+", "JPA Criteria API", "React", "GCP", "Azure", "GenAI", "XGBoost"]
   },
   {
-    year: "Oct 2020 - Oct 2022",
+    year: "Jan 2022 - April 2024",
+    role: "Software Engineer III – Full Stack / Lead",
+    company: "Walmart | Sam's Club Supply Chain Technology",
+    challenge: "Manual bottlenecks in data science feature testing.",
+    solution: "Developed Python-based pipelines on Databricks and built a specialized web testing tool. The Impact: Reduced feature testing effort from three days to under three hours while migrating legacy apps to WCNP.",
+    skills: ["Java", "Spring Boot", "Angular", "Python", "Databricks", "Azure Data Factory", "WCNP"]
+  },
+  {
+    year: "March 2020 - Dec 2021",
     role: "Application Architect - Full Stack Java",
-    company: "FedEx Services",
-    description: "Developed microservices adapter utilizing Spring Boot and IBM MQ for modernizing legacy middleware. Delivered enterprise integration solutions with 0 UAT defects and received client recognition awards.",
-    skills: ["Spring Boot", "IBM MQ", "REST APIs", "JMS", "SQL Server", "Microservices"]
+    company: "Wipro Technologies | FedEx Services",
+    challenge: "Modernizing legacy middleware for logistics messaging.",
+    solution: "Developed cloud-native JMS microservices and Angular UI modules for real-time monitoring. The Impact: Delivered enterprise integration solutions with 0 UAT defects and received the 'Fantastic' Award.",
+    skills: ["Spring Boot", "IBM MQ", "Angular", "PCF", "JMS", "TDD/XP"]
   },
   {
-    year: "Jul 2018 - Oct 2020",
+    year: "Jan 2019 - Feb 2020",
     role: "Senior Software Engineer",
-    company: "Walmart eCommerce | Digital Twin Platform",
-    description: "Built digital twin simulation platform for eCommerce with Angular, Java, Spring Boot, and Azure. Engineered real-time data pipelines with Kafka and automated testing achieving 75% coverage.",
-    skills: ["Angular", "Java", "Spring Boot", "Azure", "Kafka", "Event-Driven"]
+    company: "Wipro Technologies | Client: Walmart Inc. (Digital Twin)",
+    challenge: "Excessive manual overhead in processing Splunk logs for simulations.",
+    solution: "Developed an end-to-end framework using React and Spring Boot to automate log ingestion. The Impact: Eliminated manual data preparation bottlenecks for the architecture team.",
+    skills: ["Java", "Spring Boot", "React JS", "Splunk SDK", "Cassandra", "MongoDB"]
   },
   {
-    year: "Nov 2015 - Jul 2018",
-    role: "Software Engineer",
-    company: "Walmart Technology | Enterprise Pricing Systems",
-    description: "Architected enterprise pricing platform reducing cloud costs by 80%. Led application development with Spring framework, achieving Outstanding Performance award and zero production defects.",
-    skills: ["Java", "Spring", "Python", "Cloud Optimization", "REST APIs"]
+    year: "Oct 2018 - Dec 2018",
+    role: "Senior Software Engineer",
+    company: "Wipro Technologies | Client: Electrolux Inc.",
+    challenge: "Restoring a damaged client relationship after previous project failures. ",
+    solution: "Gained trust through transparency and proactively developed unlisted 'value-add' features. The Impact: Delivered a 0-defect release ahead of schedule and secured a long-term partnership.",
+    skills: ["Java", "Spring Boot", "Angular JS", "REST", "Maven", "SQL"]
   },
   {
-    year: "Oct 2010 - Oct 2015",
+    year: "Sept 2015 - Sept 2018",
+    role: "Senior Software Engineer",
+    company: "Wipro Technologies | Client: Walmart Inc. (NextGen Pricing)",
+    challenge: "Ensuring zero-defect stability for high-visibility pricing systems.",
+    solution: "Individually engineered a custom automation tool covering 90% of regression cases. The Impact: Achieved 0-defect delivery in UAT, earning recognition from Director and President levels.",
+    skills: ["Java", "Selenium", "SQL", "SAP Hana", "Cassandra", "Cucumber"]
+  },
+  {
+    year: "Oct 2010 - Aug 2015",
     role: "Software Developer / QA Automation Engineer",
-    company: "Wipro Technologies",
+    company: "Wipro Technologies | Client: Olympus Inc.",
     description: "Started career in software testing and automation, developing Selenium-based test frameworks. Progressed to full-stack development, working on enterprise retail and manufacturing projects. Earned multiple awards for performance and quality delivery.",
     skills: ["Java", "Selenium", "Automation Testing", "SQL", "Web Development"]
   },
@@ -52,8 +72,8 @@ export function Timeline() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { 
-        duration: 0.8, 
+      transition: {
+        duration: 0.8,
         ease: [0.25, 0.4, 0.25, 1],
         opacity: { duration: 0.6 }
       }
@@ -65,8 +85,8 @@ export function Timeline() {
     visible: {
       opacity: 1,
       x: 0,
-      transition: { 
-        duration: 0.9, 
+      transition: {
+        duration: 0.9,
         ease: [0.25, 0.4, 0.25, 1],
         opacity: { duration: 0.7 }
       }
@@ -94,8 +114,8 @@ export function Timeline() {
 
       <div className="timeline">
         {experiences.map((exp, index) => (
-          <motion.div 
-            key={index} 
+          <motion.div
+            key={index}
             className="timeline-item"
             variants={slideInLeft}
           >
@@ -104,6 +124,18 @@ export function Timeline() {
               <span className="timeline-year">{exp.year}</span>
               <h4 className="timeline-role">{exp.role}</h4>
               <span className="timeline-company">{exp.company}</span>
+              {exp.challenge && exp.challenge.trim() !== "" && (
+                <p className="timeline-description">
+                  <h4 style={{ display: 'inline' }}>Challenge:</h4> {exp.challenge}
+                </p>
+              )}
+
+              {/* Render Solution if it exists and is not blank */}
+              {exp.solution && exp.solution.trim() !== "" && (
+                <p className="timeline-description">
+                  <h4 style={{ display: 'inline' }}>Solution:</h4> {exp.solution}
+                </p>
+              )}
               <p className="timeline-description">{exp.description}</p>
               <div className="timeline-skills">
                 {exp.skills.map((skill, idx) => (

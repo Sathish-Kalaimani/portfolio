@@ -25,11 +25,11 @@ export function Certifications() {
 
   const certifications = [
     {
-      title: "AI Fundamentals",
+      title: "Google AI Professional Certificate",
       organization: "Google",
       date: "April 2026",
       location: "USA",
-      credential: "Cert #JLWOF68SBDJW",
+      credential: "Cert #IOWEF7T3SA7D",
       icon: <FaAward size={24} />
     },
     {
@@ -44,7 +44,7 @@ export function Certifications() {
       organization: "ISTQB",
       date: "October 2012",
       location: "Pune",
-      credential: "Cert #ITB-CTFL-0050888",
+      credential: "Cert #ITB-CT**-**50888",
       icon: <FaAward size={24} />
     },
     {

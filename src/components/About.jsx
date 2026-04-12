@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export function About() {
   const [yearsExp,setYearsExp] = useState('15')
-  const aboutText = "Senior Software Engineer with "+ yearsExp +" years of experience designing and delivering scalable, enterprise-grade solutions across supply chain, retail, and digital twin domains. Proven expertise in architecting cloud-native microservices with Java, Spring Boot, React, and modern cloud platforms (GCP, Azure). Passionate about leveraging GenAI/Copilot to accelerate development and delivering solutions with measurable impact—from achieving 100% code coverage to reducing cloud costs by 80%.";
+  const aboutText = "Senior Software Engineer & Full Stack Architect with "+ yearsExp +" years of experience delivering high-scale enterprise platforms. A business-oriented problem solver specializing in transforming rigid legacy systems into high-performance architectures, proven by driving 4–6× faster API response times and eliminating 70% of redundant backend code. I am recognized for restoring stakeholder trust in challenging environments by delivering proactive, 'value-add' features beyond initial requirements. I engineered a type-safe JPA abstraction framework that reduced development effort by 60%and optimized cloud infrastructure to achieve an 80% reduction in costs. A pioneer in Generative AI integration, I architected solutions for automated production root-cause analysis while leading teams to maintain 100% code coverage across Java 25 and Spring Boot 3.5 microservices";
 
   useEffect(() =>{
     const startDate = new Date('2009-05-07');  
