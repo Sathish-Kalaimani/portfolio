@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
 export function Contact() {
   const fadeUp = {
@@ -105,6 +106,18 @@ export function Contact() {
       <motion.p className="email" variants={slideInLeft}>
         <a href="mailto:contact@sathishkalaimani.com">Contact@SathishKalaimani.com</a>
       </motion.p>
+
+      <motion.div className="contact-socials" variants={fadeUp}>
+        <a href="https://github.com/Sathish-Kalaimani" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub">
+          <FaGithub size={22} />
+        </a>
+        <a href="https://www.linkedin.com/in/sathish-kalaimani-83927557/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
+          <FaLinkedin size={22} />
+        </a>
+        <a href="mailto:contact@sathishkalaimani.com" className="social-icon" aria-label="Email">
+          <FaEnvelope size={22} />
+        </a>
+      </motion.div>
 
       <motion.a className="btn primary" href="mailto:contact@sathishkalaimani.com" variants={scaleIn}>GET IN TOUCH</motion.a>
       </motion.div>

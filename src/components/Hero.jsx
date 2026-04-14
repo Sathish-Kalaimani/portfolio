@@ -170,11 +170,11 @@ export function Hero() {
             </div>
 
             <div className="hero-cta">
-              <a href="#work" className="btn btn-primary">
-                View My Work
+              <a href="#experience" className="btn btn-primary">
+                View Experience
               </a>
               <a href="#contact" className="btn btn-outline">
-                Get In Touch
+                Let's Connect
               </a>
             </div>
           </motion.div>
@@ -209,7 +209,7 @@ export function Hero() {
               <div className="achievement-value">
                 <FaAward size={18} style={{ color: 'var(--accent)' }} />
                 <span style={{ marginLeft: '6px' }}>
-                  <CountUp end={3} duration={2} />
+                  <CountUp end={4} duration={2} />
                 </span>
               </div>
               <div className="achievement-label">Certifications</div>

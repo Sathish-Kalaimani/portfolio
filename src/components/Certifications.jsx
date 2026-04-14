@@ -30,6 +30,7 @@ export function Certifications() {
       date: "April 2026",
       location: "USA",
       credential: "Cert #IOWEF7T3SA7D",
+      verifyUrl: "https://coursera.org/verify/professional-cert/IOWEF7T3SA7D",
       icon: <FaAward size={24} />
     },
     {
@@ -37,6 +38,8 @@ export function Certifications() {
       organization: "NIIT - QA2QE Program",
       date: "April 2018",
       location: "Bangalore",
+      credential: "Verify",
+      verifyUrl: "https://verifyawards.stackroute.in/verify?url=https://awards.stackroute.in/public/assertions/60RWe-TfQ36Mbq_PMW4AQg.json?v=11",
       icon: <FaAward size={24} />
     },
     {
@@ -45,6 +48,7 @@ export function Certifications() {
       date: "October 2012",
       location: "Pune",
       credential: "Cert #ITB-CT**-**50888",
+      verifyUrl: "https://scr.istqb.org/?name=Kalaimani+Sathish&number=ITB-CTFL-0050888",
       icon: <FaAward size={24} />
     },
     {
@@ -85,7 +89,21 @@ export function Certifications() {
                 {cert.location && <span className="cert-location"> • {cert.location}</span>}
               </div>
               {cert.credential && (
-                <p className="cert-credential">{cert.credential}</p>
+                <p className="cert-credential">
+                  {cert.verifyUrl ? (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-credential-link"
+                      aria-label={`Verify ${cert.title}`}
+                    >
+                      {cert.credential}
+                    </a>
+                  ) : (
+                    cert.credential
+                  )}
+                </p>
               )}
             </div>
           </motion.div>

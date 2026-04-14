@@ -68,72 +68,71 @@ const experiences = [
 
 export function Timeline() {
   const fadeUp = {
-    hidden: { opacity: 0, y: 60 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.8,
+        duration: 0.5,
         ease: [0.25, 0.4, 0.25, 1],
-        opacity: { duration: 0.6 }
       }
     }
   };
 
   const slideInLeft = {
-    hidden: { opacity: 0, x: -60 },
+    hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
       x: 0,
       transition: {
-        duration: 0.9,
+        duration: 0.45,
         ease: [0.25, 0.4, 0.25, 1],
-        opacity: { duration: 0.7 }
-      }
-    }
-  };
-
-  const stagger = {
-    visible: {
-      transition: {
-        staggerChildren: 0.2
       }
     }
   };
 
   return (
-    <motion.section
+    <section
       id="experience"
       className="section timeline-section"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
-      variants={stagger}
     >
-      <motion.h3 variants={fadeUp}>EXPERIENCE</motion.h3>
+      <motion.h3
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.5 }}
+        variants={fadeUp}
+      >
+        EXPERIENCE
+      </motion.h3>
 
       <div className="timeline">
         {experiences.map((exp, index) => (
           <motion.div
             key={index}
-            className="timeline-item"
+            className={`timeline-item ${index === 0 ? 'timeline-item-current' : 'timeline-item-past'}`}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
             variants={slideInLeft}
           >
-            <div className="timeline-marker"></div>
+            <div className={`timeline-marker ${index === 0 ? 'timeline-marker-current' : 'timeline-marker-past'}`}></div>
+            <span className="timeline-year timeline-year-rail">{exp.year}</span>
             <div className="timeline-content">
-              <span className="timeline-year">{exp.year}</span>
+              <span className="timeline-year timeline-year-mobile">{exp.year}</span>
               <h4 className="timeline-role">{exp.role}</h4>
               <span className="timeline-company">{exp.company}</span>
               {exp.challenge && exp.challenge.trim() !== "" && (
                 <p className="timeline-description">
-                  <h4 style={{ display: 'inline' }}>Challenge:</h4> {exp.challenge}
+                  <span className="timeline-label challenge-label">Challenge:</span>
+                  {exp.challenge}
                 </p>
               )}
 
               {/* Render Solution if it exists and is not blank */}
               {exp.solution && exp.solution.trim() !== "" && (
                 <p className="timeline-description">
-                  <h4 style={{ display: 'inline' }}>Solution:</h4> {exp.solution}
+                  <span className="timeline-label solution-label">Solution:</span>
+                  {exp.solution}
                 </p>
               )}
               <p className="timeline-description">{exp.description}</p>
@@ -146,6 +145,6 @@ export function Timeline() {
           </motion.div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

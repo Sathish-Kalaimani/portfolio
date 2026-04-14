@@ -1,5 +1,4 @@
 import './App.css';
-import './Portfolio'
 import Portfolio from './Portfolio';
 
 function App() {

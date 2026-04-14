@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from "framer-motion";
+import { FaCloud, FaArchway, FaCode, FaBolt, FaGlobe } from 'react-icons/fa';
 
 export function About() {
   const [yearsExp,setYearsExp] = useState('15')
@@ -17,16 +18,17 @@ export function About() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.01,
+        staggerChildren: 0.05,
       },
     },
   };
 
-  const letterVariants = {
-    hidden: { opacity: 0 },
+  const wordVariants = {
+    hidden: { opacity: 0, y: 8 },
     visible: {
       opacity: 1,
-      transition: { duration: 0.01 },
+      y: 0,
+      transition: { duration: 0.3, ease: 'easeOut' },
     },
   };
 
@@ -64,13 +66,21 @@ export function About() {
     }
   };
 
+  const skills = [
+    { icon: <FaCloud size={18} />, text: 'Cloud-native architecture & microservices' },
+    { icon: <FaArchway size={18} />, text: 'Enterprise system design & scalability' },
+    { icon: <FaCode size={18} />, text: 'Full-stack development (Java, React, Spring Boot)' },
+    { icon: <FaBolt size={18} />, text: 'GenAI/Copilot adoption & DevOps excellence' },
+    { icon: <FaGlobe size={18} />, text: 'Languages: Tamil, English, Hindi, Kannada, Marathi' },
+  ];
+
   return (
     <motion.section
       id="about"
       className="section"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={fadeUp}
     >
       <motion.h3 className="about-title" variants={fadeUp}>ABOUT</motion.h3>
@@ -79,21 +89,22 @@ export function About() {
         variants={textVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.5 }}
+        viewport={{ once: false, amount: 0.4 }}
       >
-        {aboutText.split("").map((char, index) => (
-          <motion.span key={`${char}-${index}`} variants={letterVariants}>
-            {char}
+        {aboutText.split(" ").map((word, index) => (
+          <motion.span key={index} variants={wordVariants} style={{ display: 'inline-block', marginRight: '0.35em' }}>
+            {word}
           </motion.span>
         ))}
       </motion.p>
 
-      <motion.ul className="list" variants={stagger}>
-        <motion.li variants={fadeUp}>Cloud-native architecture & microservices</motion.li>
-        <motion.li variants={fadeUp}>Enterprise system design & scalability</motion.li>
-        <motion.li variants={fadeUp}>Full-stack development (Java, React, Spring Boot)</motion.li>
-        <motion.li variants={fadeUp}>GenAI/Copilot adoption & DevOps excellence</motion.li>
-        <motion.li variants={fadeUp}>Languages: Tamil, English, Hindi, Kannada, Marathi</motion.li>
+      <motion.ul className="list" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.3 }}>
+        {skills.map((skill, index) => (
+          <motion.li key={index} variants={fadeUp}>
+            <span className="list-icon">{skill.icon}</span>
+            <span className="list-text">{skill.text}</span>
+          </motion.li>
+        ))}
       </motion.ul>
 
       <motion.a className="btn ghost about-download" href="/Sathish-Kalaimani-Resume.pdf" download variants={scaleIn}>DOWNLOAD CV</motion.a>

@@ -7,7 +7,7 @@ export function Testimonials() {
   const [expandedCards, setExpandedCards] = useState({});
   const testimonials = [
     {
-      quote: "Sathish brings a natural curiosity and problem-solving mindset to every challenge. He is passionate about building thoughful solutioins that address real business needs and always eager to explore better,smarter ways to solve problems.",
+      quote: "Sathish brings a natural curiosity and problem-solving mindset to every challenge. He is passionate about building thoughtful solutions that address real business needs and always eager to explore better, smarter ways to solve problems.",
       name: "Vidhya Chandran",
       title: "Director",
       company: "Walmart",
@@ -109,10 +109,9 @@ export function Testimonials() {
       viewport={{ once: false, amount: 0.2 }}
       variants={stagger}
     >
-      <motion.h3 variants={fadeUp}>RECOMMENDATIONS</motion.h3>
-      <motion.p className="testimonials-subtitle" variants={fadeUp}>
-        What colleagues and managers say about working with me
-      </motion.p>
+      <motion.h3 className="testimonials-title" variants={fadeUp}>
+        RECOMMENDATIONS <span className="title-dot">. </span><span className="title-subtext">Endorsements</span>
+      </motion.h3>
       
       <div className="testimonials-gallery">
         <button 
