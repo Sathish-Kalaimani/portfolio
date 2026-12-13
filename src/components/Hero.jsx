@@ -11,7 +11,7 @@ export function Hero({ isAvailableForOpportunities = false }) {
   const [locationTooltipOpen, setLocationTooltipOpen] = useState(false);
   
   const name = "Sathish Kalaimani";
-  const title = "Java Full Stack Solutions | Application Architect";
+  const title = "Java Full-Stack Solutions | Application Architect";
   const subtitle = "Staff Software Engineer";
   const tagline = "Specializing in designing and delivering scalable software that performs in the real world.";
   const location = "Bentonville, AR"; // Change to your location

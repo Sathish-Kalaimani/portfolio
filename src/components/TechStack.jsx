@@ -8,9 +8,7 @@ import {
   SiTypescript,
   SiJenkins,
   SiPostgresql,
-  SiGithubcopilot,
-  SiClaude,
-  SiWalmart
+  SiGithubcopilot
 } from "react-icons/si";
 import { motion } from "framer-motion";
 
@@ -18,15 +16,8 @@ const skillColor = "#61dafb";
 
 const skillGroups = [
   {
+    name: "Core Technical Skills",
     skills: [
-      { name: "GitHub Copilot", icon: <SiGithubcopilot color="#fff" size={30} /> },
-  {
-    name: "Microsoft Copilot",
-    icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/copilot-color.svg`} alt="" aria-hidden="true" />,
-  },
-    { name: "ChatGPT (OpenAI)", icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/openai-icon.svg`} alt="" aria-hidden="true" /> },
-    { name: "Claude", icon: <SiClaude color="#d97757" size={30} /> },
-    { name: "Wibey (Walmart AI)", icon: <SiWalmart color="#0071ce" size={30} /> },
       { name: "Java", icon: <FaJava color={skillColor} size={30} /> },
       { name: "JavaScript", icon: <SiJavascript color={skillColor} size={30} /> },
       { name: "TypeScript", icon: <SiTypescript color={skillColor} size={30} /> },
@@ -38,12 +29,24 @@ const skillGroups = [
       { name: "GCP", icon: <SiGooglecloud color={skillColor} size={30} /> },
       { name: "PostgreSQL", icon: <SiPostgresql color={skillColor} size={30} /> },
       { name: "MySQL", icon: <SiMysql color={skillColor} size={30} /> },
+    ],
+  },
+  {
+    name: "AI & Developer Tools",
+    skills: [
+      { name: "GitHub Copilot", icon: <SiGithubcopilot color="#fff" size={30} /> },
+      {
+        name: "Microsoft Copilot",
+        icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/copilot-color.svg`} alt="" aria-hidden="true" />,
+      },
+      { name: "ChatGPT (OpenAI)", icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/openai-icon.svg`} alt="" aria-hidden="true" /> },
+      { name: "Claude", icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/claude-icon.svg`} alt="" aria-hidden="true" /> },
       { name: "Git", icon: <FaGitAlt color={skillColor} size={30} /> },
       { name: "Jenkins", icon: <SiJenkins color={skillColor} size={30} /> },
       { name: "Docker", icon: <FaDocker color={skillColor} size={30} /> },
       { name: "Kubernetes", icon: <SiKubernetes color={skillColor} size={30} /> },
     ],
-  }
+  },
 ];
 
 const additionalSkills = [
@@ -86,17 +89,6 @@ export function TechStack() {
   return (
     <section id="stack" className="section skills">
       <h3>SKILLS</h3>
-      <div className="ai-tools-group">
-        <h4>AI &amp; Developer Tools</h4>
-        <motion.div
-          className="ai-tools-logos"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
-          variants={containerVariants}
-        >
-        </motion.div>
-      </div>
 
       {skillGroups.map((group) => (
         <div className="skill-group" key={group.name}>
