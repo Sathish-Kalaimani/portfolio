@@ -2,17 +2,17 @@ import React, { useMemo, useEffect, useState } from 'react';
 import { motion } from "framer-motion";
 import { PictureFrame } from './PictureFrame';
 import { CountUp } from './CountUp';
-import { FaGithub, FaLinkedin, FaEnvelope, FaJava, FaReact, FaDocker, FaAward } from 'react-icons/fa';
-import { SiSpringboot, SiKubernetes } from 'react-icons/si';
+import { FaGithub, FaLinkedin, FaEnvelope, FaJava, FaReact, FaAward, FaBriefcase, FaCertificate, FaMapMarkerAlt } from 'react-icons/fa';
+import { SiSpringboot, SiGithubcopilot, SiOpenai } from 'react-icons/si';
 
-export function Hero() {
-  // Toggle this to show/hide "Available for opportunities" badge
-  const [yearsExp,setYearsExp] = useState('15')
-  const isAvailableForOpportunities = false; // Set to false when not looking for jobs
+export function Hero({ isAvailableForOpportunities = false }) {
+  const [yearsExp, setYearsExp] = useState(17);
+  const [statusTooltipOpen, setStatusTooltipOpen] = useState(false);
+  const [locationTooltipOpen, setLocationTooltipOpen] = useState(false);
   
   const name = "Sathish Kalaimani";
   const title = "Java Full Stack Solutions | Application Architect";
-  const subtitle = "Senior Software Engineer";
+  const subtitle = "Staff Software Engineer";
   const tagline = "Specializing in designing and delivering scalable software that performs in the real world.";
   const location = "Bentonville, AR"; // Change to your location
 
@@ -22,7 +22,7 @@ export function Hero() {
     const startDate = new Date('2009-05-07');  
     const today = new Date();
     const years = (today - startDate)/31536000000;
-    setYearsExp(years.toFixed(1));
+    setYearsExp(Math.floor(years));
   },[]);
 
   const fadeIn = {
@@ -94,17 +94,51 @@ export function Hero() {
           className="hero-content"
           variants={fadeIn}
         >
-          {/* Status Badge - Top Position */}
-          <motion.div className="hero-top-badge" variants={fadeInFast}>
-            <div className={`hero-badge ${isAvailableForOpportunities ? 'available' : 'unavailable'}`}>
-              <span className="badge-dot"></span>
-              <span>{isAvailableForOpportunities ? 'Open To New Opportunities' : 'Focused On Current Role'}</span>
+          <motion.div className="hero-name-row" variants={fadeIn}>
+            <h1>{name}</h1>
+            <div
+              className={`hero-location-control${locationTooltipOpen ? ' is-open' : ''}`}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== 'touch') setLocationTooltipOpen(true);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType !== 'touch' && !event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement)) {
+                  setLocationTooltipOpen(false);
+                }
+              }}
+              onFocusCapture={() => setLocationTooltipOpen(true)}
+              onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) {
+                  setLocationTooltipOpen(false);
+                }
+              }}
+            >
+              <button
+                type="button"
+                className="hero-location-trigger"
+                aria-label={`Location: ${location}`}
+                aria-describedby="hero-location-tooltip"
+                onPointerDown={(event) => {
+                  if (event.pointerType === 'touch') {
+                    setLocationTooltipOpen((open) => !open);
+                  }
+                }}
+              >
+                <FaMapMarkerAlt aria-hidden="true" />
+              </button>
+              <span
+                className="hero-location-tooltip"
+                id="hero-location-tooltip"
+                role="tooltip"
+                style={{
+                  opacity: locationTooltipOpen ? 1 : 0,
+                  visibility: locationTooltipOpen ? 'visible' : 'hidden'
+                }}
+              >
+                {location}
+              </span>
             </div>
           </motion.div>
-
-          <motion.h1 variants={fadeIn}>
-            {name}
-          </motion.h1>
           
           <motion.h2 variants={fadeIn}>
             {title}
@@ -120,20 +154,20 @@ export function Hero() {
 
           {/* Quick Stats Mini Bar */}
           <motion.div className="hero-quick-stats" variants={fadeInFast}>
-            <div className="quick-stat-icon">
-              <FaJava size={20} />
+            <div className="quick-stat-icon" role="img" aria-label="Java" title="Java">
+              <FaJava size={20} aria-hidden="true" />
             </div>
-            <div className="quick-stat-icon">
-              <SiSpringboot size={20} />
+            <div className="quick-stat-icon" role="img" aria-label="Spring Boot" title="Spring Boot">
+              <SiSpringboot size={20} aria-hidden="true" />
             </div>
-            <div className="quick-stat-icon">
-              <FaReact size={20} />
+            <div className="quick-stat-icon" role="img" aria-label="React" title="React">
+              <FaReact size={20} aria-hidden="true" />
             </div>
-            <div className="quick-stat-icon">
-              <FaDocker size={20} />
+            <div className="quick-stat-icon" role="img" aria-label="GitHub Copilot" title="GitHub Copilot">
+              <SiGithubcopilot size={20} aria-hidden="true" />
             </div>
-            <div className="quick-stat-icon">
-              <SiKubernetes size={20} />
+            <div className="quick-stat-icon" role="img" aria-label="ChatGPT by OpenAI" title="ChatGPT by OpenAI">
+              <SiOpenai size={20} aria-hidden="true" />
             </div>
           </motion.div>
 
@@ -164,11 +198,6 @@ export function Hero() {
               </a>
             </div>
             
-            <div className="hero-badge hero-badge-location">
-              <span>📍</span>
-              <span>Based in {location}</span>
-            </div>
-
             <div className="hero-cta">
               <a href="#experience" className="btn btn-primary">
                 View Experience
@@ -184,42 +213,76 @@ export function Hero() {
           className="hero-image-container"
           variants={fadeIn}
         >
-          <PictureFrame />
-          
-          {/* Achievements/Highlights Bar */}
-          <motion.div 
-            className="hero-achievements"
-            variants={fadeIn}
-          >
-            <div className="achievement-item">
-              <div className="achievement-value">
-                <CountUp end={yearsExp} duration={2} />
-              </div>
-              <div className="achievement-label">Years Exp</div>
+          <div className={`hero-photo-stage${isAvailableForOpportunities ? ' is-available' : ''}`}>
+            <PictureFrame />
+
+            <div
+              className={`hero-status-control${statusTooltipOpen ? ' is-open' : ''}`}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== 'touch') setStatusTooltipOpen(true);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType !== 'touch' && !event.currentTarget.contains(event.currentTarget.ownerDocument.activeElement)) {
+                  setStatusTooltipOpen(false);
+                }
+              }}
+              onFocusCapture={() => setStatusTooltipOpen(true)}
+              onBlurCapture={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) {
+                  setStatusTooltipOpen(false);
+                }
+              }}
+            >
+              <button
+                type="button"
+                className="hero-status-trigger"
+                aria-label={`Availability status: ${isAvailableForOpportunities ? 'Available' : 'Focused on Current Role'}`}
+                aria-describedby="hero-status-tooltip"
+                onPointerDown={(event) => {
+                  if (event.pointerType === 'touch') {
+                    setStatusTooltipOpen((open) => !open);
+                  }
+                }}
+              >
+                <span className="hero-status-indicator" aria-hidden="true" />
+              </button>
+              <span
+                className="hero-status-tooltip"
+                id="hero-status-tooltip"
+                role="tooltip"
+                style={{
+                  opacity: statusTooltipOpen ? 1 : 0,
+                  visibility: statusTooltipOpen ? 'visible' : 'hidden'
+                }}
+              >
+                {isAvailableForOpportunities ? 'Available for Opportunities' : 'Focused on Current Role'}
+              </span>
             </div>
-            <div className="achievement-divider"></div>
-            <div className="achievement-item">
-              <div className="achievement-value">
-                <CountUp end={8} duration={2} suffix="+" />
-              </div>
-              <div className="achievement-label">Awards</div>
-            </div>
-            <div className="achievement-divider"></div>
-            <div className="achievement-item">
-              <div className="achievement-value">
-                <FaAward size={18} style={{ color: 'var(--accent)' }} />
-                <span style={{ marginLeft: '6px' }}>
-                  <CountUp end={4} duration={2} />
+
+            <motion.div className="photo-highlights" variants={fadeInFast}>
+              <div className="photo-highlight photo-highlight-awards">
+                <span className="photo-highlight-icon photo-highlight-icon-awards">
+                  <FaAward aria-hidden="true" />
+                  <strong><CountUp end={9} duration={2}/></strong>
                 </span>
+                <small>Awards</small>
               </div>
-              <div className="achievement-label">Certifications</div>
-            </div>
-            <div className="achievement-divider"></div>
-            <div className="achievement-item">
-              <div className="achievement-value">Fortune #1</div>
-              <div className="achievement-label">Company</div>
-            </div>
-          </motion.div>
+              <div className="photo-highlight photo-highlight-certifications">
+                <span className="photo-highlight-icon photo-highlight-icon-certifications">
+                  <FaCertificate aria-hidden="true" />
+                  <strong><CountUp end={4} duration={2} /></strong>
+                </span>
+                <small>Certificates</small>
+              </div>
+              <div className="photo-highlight photo-highlight-experience">
+                <span className="photo-highlight-icon photo-highlight-icon-experience">
+                  <FaBriefcase aria-hidden="true" />
+                  <strong><CountUp end={yearsExp} duration={2} /></strong>
+                </span>
+                <small>Years Experience</small>
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </motion.section>

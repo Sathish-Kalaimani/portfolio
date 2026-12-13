@@ -72,7 +72,7 @@ export function Stack() {
 
       <motion.div className="stack-group" variants={slideInLeft}>
         <span className="label">CLOUD & DATA</span>
-        <p>GCP · Azure · Databricks · Kafka · IBM MQ · SQL Server · PostgreSQL · MongoDB</p>
+        <p>GCP · Azure · Databricks · Kafka · IBM MQ · SQL Server · PostgreSQL</p>
       </motion.div>
 
       <motion.div className="stack-group" variants={slideInRight}>

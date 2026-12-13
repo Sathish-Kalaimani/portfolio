@@ -3,7 +3,15 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
-    year: "May 2024 - Present",
+    year: "Dec 2026 - Present",
+    role: "Staff Software Engineer",
+    company: "Walmart",
+    challenge: "Work on Distributed Systems",
+    solution: "Integrate application with in house Platforms",
+    skills: ["JDK 25", "Spring Boot 3.5+", "JPA Criteria API", "React", "GCP", "Azure", "GenAI", "XGBoost"]
+  },
+  {
+    year: "May 2024 - Dec 2026",
     role: "Senior Software Engineer",
     company: "Walmart | Sam's Club Supply Chain Technology",
     challenge: "High-latency legacy APIs were slowing retail operations.",
