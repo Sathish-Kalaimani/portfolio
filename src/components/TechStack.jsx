@@ -1,4 +1,4 @@
-import { FaReact, FaJava, FaAngular, FaPython, FaDocker, FaGitAlt, FaMicrosoft, FaDatabase } from "react-icons/fa";
+import { FaReact, FaJava, FaAngular, FaPython, FaDocker, FaGitAlt, FaMicrosoft } from "react-icons/fa";
 import { 
   SiSpringboot, 
   SiMysql, 
@@ -9,7 +9,6 @@ import {
   SiJenkins,
   SiPostgresql,
   SiGithubcopilot,
-  SiOpenai,
   SiClaude,
   SiWalmart
 } from "react-icons/si";
@@ -25,7 +24,7 @@ const skillGroups = [
     name: "Microsoft Copilot",
     icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/copilot-color.svg`} alt="" aria-hidden="true" />,
   },
-    { name: "ChatGPT (OpenAI)", icon: <SiOpenai color="#fff" size={30} /> },
+    { name: "ChatGPT (OpenAI)", icon: <img className="ai-brand-icon" src={`${process.env.PUBLIC_URL}/openai-icon.svg`} alt="" aria-hidden="true" /> },
     { name: "Claude", icon: <SiClaude color="#d97757" size={30} /> },
     { name: "Wibey (Walmart AI)", icon: <SiWalmart color="#0071ce" size={30} /> },
       { name: "Java", icon: <FaJava color={skillColor} size={30} /> },

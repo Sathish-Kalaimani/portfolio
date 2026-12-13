@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { PictureFrame } from './PictureFrame';
 import { CountUp } from './CountUp';
 import { FaGithub, FaLinkedin, FaEnvelope, FaJava, FaReact, FaAward, FaBriefcase, FaCertificate, FaMapMarkerAlt } from 'react-icons/fa';
-import { SiSpringboot, SiGithubcopilot, SiOpenai } from 'react-icons/si';
+import { SiSpringboot, SiGithubcopilot } from 'react-icons/si';
 
 export function Hero({ isAvailableForOpportunities = false }) {
   const [yearsExp, setYearsExp] = useState(17);
@@ -167,7 +167,7 @@ export function Hero({ isAvailableForOpportunities = false }) {
               <SiGithubcopilot size={20} aria-hidden="true" />
             </div>
             <div className="quick-stat-icon" role="img" aria-label="ChatGPT by OpenAI" title="ChatGPT by OpenAI">
-              <SiOpenai size={20} aria-hidden="true" />
+              <img src={`${process.env.PUBLIC_URL}/openai-icon.svg`} alt="" aria-hidden="true" width="20" height="20" />
             </div>
           </motion.div>
 
